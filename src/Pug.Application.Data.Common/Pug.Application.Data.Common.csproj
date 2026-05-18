@@ -22,17 +22,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="**\*.resx" />
+    <EmbeddedResource Include="**/*.resx" />
   </ItemGroup>
   
   <ItemGroup>
-    <Compile Remove="output\**" />
-    <EmbeddedResource Remove="output\**" />
-    <None Remove="output\**" />
+    <Compile Remove="output/**" />
+    <EmbeddedResource Remove="output/**" />
+    <None Remove="output/**" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Pug.Application.Data.Models\Pug.Application.Data.Models.csproj" />
+    <ProjectReference Include="../Pug.Application.Data.Models/Pug.Application.Data.Models.csproj" />
   </ItemGroup>
 
   <PropertyGroup Condition=" '$(TargetFramework)' == 'net46' ">

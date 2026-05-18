@@ -12,13 +12,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{3F96EF91-50BF-4BF7-B14C-9C3073B55D81}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pug.Application.Data.Common", "src\Pug.Application.Data.Common\Pug.Application.Data.Common.csproj", "{341E2282-5B7D-47C8-9F48-F2F28BAFFF5D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7557}") = "Pug.Application.Data.Common", "src/Pug.Application.Data.Common/Pug.Application.Data.Common.csproj", "{341E2282-5B7D-47C8-9F48-F2F28BAFFF5D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pug.Application.Data", "src\Pug.Application.Data\Pug.Application.Data.csproj", "{405E5AD9-DF32-424D-9437-E17EECC09592}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pug.Application.Data", "src/Pug.Application.Data/Pug.Application.Data.csproj", "{405E5AD9-DF32-424D-9437-E17EECC09592}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.Application.Data.Models", "Src\Pug.Application.Data.Models\Pug.Application.Data.Models.csproj", "{D2FFC194-840E-4230-9631-68AEA52DFD1D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBd}") = "Pug.Application.Data.Models", "src/Pug.Application.Data.Models/Pug.Application.Data.Models.csproj", "{D2FFC194-840E-4230-9631-68AEA52DFD1D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.Application.Data.Extensions", "src\Pug.Application.Data.Extensions\Pug.Application.Data.Extensions.csproj", "{428EB3E7-42BD-4EF4-AA23-57C5C94EA32C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pug.Application.Data.Extensions", "src/Pug.Application.Data.Extensions/Pug.Application.Data.Extensions.csproj", "{428EB3E7-42BD-4EF4-AA23-57C5C94EA32C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
