@@ -8,6 +8,145 @@
 
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=NDWX_Pug.Application.Data&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=NDWX_Pug.Application.Data) [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=NDWX_Pug.Application.Data&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=NDWX_Pug.Application.Data)
 
-Helper libraries for application development.
+Pug.Application.Data is a lightweight framework for building relational database access layers in .NET applications. It provides a consistent set of abstractions and base implementations for managing database connections, sessions, and transactions — leaving the choice of database provider and data access library entirely to the implementer.
 
-Details coming soon.
+## Projects Structure
+
+- **Pug.Application.Data.Common**: Core abstractions — `IApplicationData<T>`, `IApplicationDataSession`, `IDataAccessProvider`, `DataExceptionHandler`, and database exception types
+- **Pug.Application.Data**: Abstract base implementations — `ApplicationData<T>` and `ApplicationDataSession`
+- **Pug.Application.Data.Extensions**: Extension methods on `IApplicationData<T>` for transaction-scoped operations (`Perform`, `PerformAsync`, `Execute`, `ExecuteAsync`)
+
+## Usage
+
+### 1. Define a data session interface
+
+Extend `IApplicationDataSession` with your application's data access operations:
+
+```csharp
+using Pug.Application.Data;
+
+public interface IMyDataSession : IApplicationDataSession
+{
+    Task<MyEntity> GetEntityAsync(string id);
+    Task InsertAsync(MyEntity entity);
+}
+```
+
+### 2. Implement the data session
+
+Extend `ApplicationDataSession` and implement your interface:
+
+```csharp
+using System.Data;
+using Pug.Application.Data;
+
+public class MyDataSession : ApplicationDataSession, IMyDataSession
+{
+    public MyDataSession(IDbConnection connection) : base(connection)
+    {
+    }
+
+    public async Task<MyEntity> GetEntityAsync(string id)
+    {
+        // use Connection and Transaction properties to execute queries
+    }
+
+    public async Task InsertAsync(MyEntity entity)
+    {
+        // ...
+    }
+}
+```
+
+### 3. Implement the data factory
+
+Extend `ApplicationData<T>` to wire up session creation and schema versioning:
+
+```csharp
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Common;
+using Pug.Application.Data;
+
+public class MyData : ApplicationData<IMyDataSession>
+{
+    public MyData(string connectionString, DbProviderFactory providerFactory)
+        : base(connectionString, providerFactory)
+    {
+    }
+
+    protected override IMyDataSession CreateApplicationDataSession(
+        IDbConnection connection, DbProviderFactory dataAccessProvider)
+    {
+        return new MyDataSession(connection);
+    }
+
+    protected override IEnumerable<SchemaVersion> InitializeUpgradeScripts()
+    {
+        return new[]
+        {
+            new SchemaVersion(1, new[]
+            {
+                new UpgradeScript("Create entities table", string.Empty,
+                    "CREATE TABLE entities (id TEXT PRIMARY KEY, name TEXT NOT NULL);",
+                    "DROP TABLE entities;")
+            })
+        };
+    }
+}
+```
+
+### 4. Use the data factory
+
+#### Direct session usage
+
+```csharp
+IApplicationData<IMyDataSession> data = new MyData(connectionString, providerFactory);
+
+using IMyDataSession session = data.GetSession();
+session.BeginTransaction();
+
+try
+{
+    await session.InsertAsync(entity);
+    session.CommitTransaction();
+}
+catch
+{
+    session.RollbackTransaction();
+    throw;
+}
+```
+
+#### Transaction-scoped helpers (recommended)
+
+The `Pug.Application.Data.Extensions` package provides helpers that automatically manage session lifetime and `TransactionScope`:
+
+```csharp
+using Pug.Application.Data.Extensions;
+
+// Perform an action (no return value)
+data.Perform(
+    action: (session, ctx) => session.InsertAsync(ctx).GetAwaiter().GetResult(),
+    context: entity
+);
+
+// Execute a function (with return value)
+MyEntity result = data.Execute(
+    function: (session, ctx) => session.GetEntityAsync(ctx).GetAwaiter().GetResult(),
+    context: entityId
+);
+
+// Async variants
+await data.PerformAsync(
+    action: async (session, ctx) => await session.InsertAsync(ctx),
+    context: entity
+);
+
+MyEntity result = await data.ExecuteAsync(
+    function: async (session, ctx) => await session.GetEntityAsync(ctx),
+    context: entityId
+);
+```
+
+All helpers accept optional `onError`, `errorHandler`, `onSuccess`, and `onFinished` callbacks, and a `TransactionScopeOption` parameter for controlling transaction enlistment behaviour.
