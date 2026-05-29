@@ -1,4 +1,10 @@
-﻿/Src/Pug.Application.Data.Postgres/
+﻿graphify-out
+
+.claude
+
+*.swp
+
+/Src/Pug.Application.Data.Postgres/
 /Src/Pug.Application.Data.SqlServer/
 /Src/NetFX/
 /Src/Tests/CsvTests/

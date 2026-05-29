@@ -30,13 +30,6 @@
   </ItemGroup>
 
   <ItemGroup>
-	<Compile Remove="DataAccessProvider.cs" />
-	<Compile Remove="DatabaseConnection.cs" />
-	<Compile Remove="DatabaseSession.cs" />
-	<Compile Remove="DbTransaction.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
 	<PackageReference Include="Pug.Core" Version="2.0.2" />
   </ItemGroup>
 
