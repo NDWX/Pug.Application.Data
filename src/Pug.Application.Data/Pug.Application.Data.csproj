@@ -11,18 +11,16 @@
 	  <GenerateAssemblyCompanyAttribute>false</GenerateAssemblyCompanyAttribute>
 	  <GenerateAssemblyProductAttribute>false</GenerateAssemblyProductAttribute>
 	<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-	<Version>1.4.0.2</Version>
-	<AssemblyVersion>1.4.0.2</AssemblyVersion>
-	<FileVersion>1.4.0.2</FileVersion>
-  	<PackageVersion>1.4.2</PackageVersion>
+	<Version>1.4.0.1</Version>
+	<AssemblyVersion>1.4.0.1</AssemblyVersion>
+	<FileVersion>1.4.0.1</FileVersion>
+  	<PackageVersion>1.4.1</PackageVersion>
 	<Authors>Andrian</Authors>
 	<RepositoryType>git</RepositoryType>
 	<RepositoryUrl>https://github.com/NDWX/Pug.Application.Data.git</RepositoryUrl>
 	<PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
 	<PackageReleaseNotes>
-		GetSchemaUpgradeScripts now numbers the scripts within each schema version (SchemaUpgradeScript.Sequence 0, 1, 2, ...) and returns the versions in ascending number order, whatever order InitializeUpgradeScripts() declares them in.
-		The parameterless GetSchemaUpgradeScripts() returns an empty list instead of throwing when no schema versions are declared.
-		The ApplicationData constructor throws InvalidOperationException when InitializeUpgradeScripts() declares the same schema version number more than once.
+		IApplication data extensions are now obsolete and moved to Pug.Application.Data.Extensions package and namespace.
 	</PackageReleaseNotes>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
   </PropertyGroup>
