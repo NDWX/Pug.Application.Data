@@ -96,6 +96,8 @@ public class MyData : ApplicationData<IMyDataSession>
 }
 ```
 
+`InitializeUpgradeScripts()` may declare the schema versions in any order, but each version number must be unique: the constructor throws `InvalidOperationException` when a number appears twice. List the scripts of each version in the order they are to run. `GetSchemaUpgradeScripts(currentVersion)` returns the scripts of every version above `currentVersion`, in ascending version order and then in declared order. Each returned `SchemaUpgradeScript` carries its `SchemaVersion` and its `Sequence`, the script's zero-based position within that version. The parameterless `GetSchemaUpgradeScripts()` returns the scripts of every declared version, or an empty list when none are declared.
+
 ### 4. Use the data factory
 
 #### Direct session usage
